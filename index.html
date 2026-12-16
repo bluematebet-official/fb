@@ -99,9 +99,22 @@ const timer = setInterval(function () {
   document.getElementById("message").textContent =
     "Redirecting in " + seconds + " seconds...";
   if (seconds <= 0) {
-    clearInterval(timer);
+  clearInterval(timer);
+
+  let redirected = false;
+  function redirect() {
+    if (redirected) return;
+    redirected = true;
     window.location.replace(destination);
   }
+
+  setTimeout(redirect, 1000);
+
+  gtag('event', 'auto_redirect', {
+    event_callback: redirect,
+    event_timeout: 1000
+  });
+}
 }, 1000);
 </script>
 </body>
